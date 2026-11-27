@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15141c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Coleção">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Coleção do Daniel</title>
+<style>
+/* VOICE: estante de colecionador, noite de cinema em casa
+   IDEA: sala escura com as capas acesas; pastéis só como luz de destaque
+   PICTURE: as próprias capas em fileiras, destaque do dia grande
+   COLOUR and TYPE: grafite azulado, acentos lavanda, menta, pêssego, céu e rosa suaves; Plus Jakarta Sans
+   LAYOUT: topo com números, fileiras roláveis, folha que sobe ao tocar */
+:root{
+  color-scheme:dark;
+  --bg:#15141c; --bg2:#1f1e29; --bg3:#2a2936; --line:#34323f;
+  --tx:#f2f0f8; --tx2:#a9a5b8; --tx3:#75718a;
+  --gold:#b9a6f6; --gold2:#f2cd6b; --red:#f09595; --green:#86dcb0;
+  --lav:#b9a6f6; --mint:#86dcb0; --peach:#f6b896; --sky:#93c3f3; --pink:#f2a7c3;
+  --r:18px; --sh:0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{background:radial-gradient(120% 60% at 0% 0%,rgba(185,166,246,.10),transparent 60%),radial-gradient(90% 50% at 100% 10%,rgba(134,220,176,.06),transparent 60%),var(--bg);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 14px) 16px 10px;
+  background:linear-gradient(rgba(21,20,28,.92) 75%,rgba(21,20,28,.7));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.top{display:flex;align-items:center;gap:10px}
+.brand{flex:1;min-width:0}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.02em}
+.brand h1{margin:2px 0 0;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.stats{display:flex;gap:8px;margin:14px 0 12px;overflow-x:auto;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stat{--c:var(--lav);flex:1 0 auto;border-radius:16px;padding:9px 13px;min-width:92px;background:color-mix(in srgb,var(--c) 13%,var(--bg2));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.stat:nth-child(5n+1){--c:var(--sky)}.stat:nth-child(5n+2){--c:var(--mint)}.stat:nth-child(5n+3){--c:var(--peach)}
+.stat:nth-child(5n+4){--c:var(--lav)}.stat:nth-child(5n+5){--c:var(--pink)}
+.stat b{display:block;font-size:17px;font-weight:800;white-space:nowrap;color:var(--c)}
+.stat span{font-size:11.5px;color:var(--tx2);white-space:nowrap}
+
+.searchrow{display:flex;gap:8px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:44px}
+.search:focus-within{border-color:var(--gold)}
+.search svg{width:18px;height:18px;stroke:var(--tx3);fill:none;stroke-width:2;flex:none}
+.search input{flex:1;background:none;border:0;outline:0;height:100%;min-width:0;font-size:16px}
+.search input::placeholder{color:var(--tx3)}
+.chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);color:var(--tx2);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1b1830}
+
+.banner{margin:0 16px 8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--peach) 14%,var(--bg2));border:1px solid color-mix(in srgb,var(--peach) 25%,transparent);color:var(--peach);font-size:13px;display:flex;gap:10px;align-items:center}
+.banner button{margin-left:auto;background:var(--peach);color:#3a2418;border:0;border-radius:10px;padding:7px 11px;font-weight:700;font-size:12px;flex:none}
+
+.hero{margin:6px 16px 4px;position:relative;border-radius:24px;overflow:hidden;height:220px;background:var(--bg3);border:1px solid var(--line);padding:0;text-align:left;box-shadow:var(--sh)}
+.hero .bgimg{position:absolute;inset:0;background-size:cover;background-position:center 25%;filter:blur(20px) saturate(1.1) brightness(.75);transform:scale(1.3);opacity:.9}
+.hero .in{position:absolute;inset:0;display:flex;gap:16px;align-items:flex-end;padding:16px;background:linear-gradient(rgba(21,20,28,0) 10%,rgba(21,20,28,.85))}
+.hero .meta small{font-size:12px;font-weight:700;color:var(--gold)}
+.hero .meta h2{margin:4px 0 6px;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.01em;color:var(--tx)}
+.hero .meta p{margin:0;font-size:13px;color:var(--tx2)}
+
+.invest{margin:14px 16px 0;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 16%,var(--bg2)),color-mix(in srgb,var(--sky) 12%,var(--bg2)));border:1px solid color-mix(in srgb,var(--mint) 22%,transparent);display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.invest h3{grid-column:1/-1;margin:0;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+.invest h3 span{font-size:12px;font-weight:600;color:var(--tx2)}
+.invest div b{display:block;font-size:19px;font-weight:800;white-space:nowrap}
+.invest div span{font-size:12px;color:var(--tx2)}
+.invest .big b{font-size:26px}
+.up{color:var(--green)} .down{color:var(--red)}
+
+.section{margin-top:22px}
+.section h3{margin:0 16px 10px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+.section h3 span{font-size:12px;color:var(--tx3);font-weight:600}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 16px 10px;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{width:118px;flex:none;scroll-snap-align:start}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:14px 10px;padding:4px 16px 120px}
+.card{position:relative;background:none;border:0;padding:0;text-align:left}
+.poster{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:var(--bg3);box-shadow:var(--sh);outline:1px solid rgba(255,255,255,.06);outline-offset:-1px}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.poster .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:12px;text-align:center;font-size:15px;font-weight:800;line-height:1.15;color:var(--tx);
+  background:linear-gradient(160deg,hsl(var(--h,260) 32% 30%),hsl(calc(var(--h,260) + 40) 28% 18%));text-wrap:balance}
+.poster .ph i{font-size:11px;font-weight:600;color:var(--tx2);font-style:normal}
+.poster .badge{position:absolute;left:6px;bottom:6px;background:rgba(15,14,20,.82);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800;color:var(--gold2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.poster .price{position:absolute;right:6px;top:6px;background:rgba(15,14,20,.82);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;color:var(--tx);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card .t{margin-top:7px;font-size:13px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .y{font-size:12px;color:var(--tx3)}
+
+.list{padding:4px 16px 120px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:8px;text-align:left;width:100%}
+.row img,.row .ph{width:58px;aspect-ratio:2/3;border-radius:10px;object-fit:cover;flex:none;background:var(--bg3)}
+.row .ph{display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--tx2)}
+.row .info{flex:1;min-width:0}
+.row .info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .info small{display:block;color:var(--tx2);font-size:12.5px}
+.row .nums{display:flex;gap:10px;margin-top:3px;font-size:12.5px;font-weight:700}
+.row .eur{font-weight:800;font-size:15px;flex:none;padding-right:4px;text-align:right;white-space:nowrap}
+.row .eur small{display:block;font-size:11.5px;font-weight:700}
+.imdb{color:var(--gold2)} .rt{color:var(--red)}
+
+.empty{padding:60px 30px;text-align:center;color:var(--tx2)}
+.empty h2{color:var(--tx);font-size:22px;font-weight:800;margin:0 0 8px}
+.empty button{margin-top:18px}
+
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:700;background:var(--bg3);color:var(--tx)}
+.btn.gold{background:var(--gold);color:#1b1830}
+.btn.red{background:none;color:var(--red);border:1.5px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.btn.block{width:100%}
+.fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:30;width:60px;height:60px;border-radius:50%;border:0;background:var(--gold);box-shadow:0 12px 30px rgba(185,166,246,.35);display:grid;place-items:center}
+.fab svg{width:26px;height:26px;stroke:#1b1830;stroke-width:2.6;fill:none;stroke-linecap:round}
+
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:92vh;overflow-y:auto;background:var(--bg2);border-radius:26px 26px 0 0;border-top:1px solid var(--line);
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:0 0 calc(env(safe-area-inset-bottom) + 20px);overscroll-behavior:contain}
+.sheet.on{transform:none}
+@media(min-width:700px){.sheet{left:50%;width:640px;margin-left:-320px}}
+@media(prefers-reduced-motion:reduce){.sheet,.scrim,.toast{transition:none}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 6px;position:relative;z-index:2}
+.sheet .pad{padding:8px 18px}
+.sheet h2{margin:4px 0 12px;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--tx2);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;outline:0;font-size:16px}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.two{display:flex;gap:10px}.two>*{flex:1}
+.hint{font-size:12.5px;color:var(--tx2);line-height:1.5}
+.hint a{color:var(--gold)}
+.results{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.msg{padding:14px;text-align:center;color:var(--tx2);font-size:14px}
+.msg.err{color:var(--red)}
+
+.dhead{position:relative;height:250px;overflow:hidden;border-radius:26px 26px 0 0;margin-top:-21px}
+.dhead .bgimg{position:absolute;inset:0;background-size:cover;background-position:center 20%;filter:blur(22px) saturate(1.1) brightness(.7);transform:scale(1.3);opacity:.9}
+.dhead .in{position:absolute;inset:0;display:flex;gap:16px;align-items:flex-end;padding:18px;background:linear-gradient(rgba(31,30,41,0) 30%,var(--bg2))}
+.dhead .close{position:absolute;top:16px;right:14px}
+.dhead h2{margin:0 0 4px;font-size:22px;line-height:1.15;font-weight:800}
+.dhead p{margin:0;color:var(--tx2);font-size:13px}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.score{--c:var(--lav);border-radius:16px;padding:10px 6px;text-align:center;background:color-mix(in srgb,var(--c) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.score:nth-child(1){--c:var(--gold2)}.score:nth-child(2){--c:var(--red)}.score:nth-child(3){--c:var(--mint)}
+.score b{display:block;font-size:20px;font-weight:800;white-space:nowrap}
+.score span{font-size:11px;color:var(--tx2)}
+.plot{color:var(--tx2);font-size:14px;line-height:1.55;margin:0 0 14px}
+.kv{font-size:13px;color:var(--tx2);margin:0 0 4px}.kv b{color:var(--tx);font-weight:600}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.box h4{margin:0 0 10px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.links a{font-size:12px;font-weight:600;color:var(--tx2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;text-decoration:none}
+.watch{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.watch:first-of-type{border-top:0}
+.watch small{color:var(--tx2);font-weight:500}
+.watch button{background:none;border:0;color:var(--tx3);font-size:12px}
+.last{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--green)}
+.gain{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:var(--tx2)}
+.gain b{font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--bg);
+  padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.readonly .owner{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand"><small>Filmes clássicos em DVD</small><h1>Coleção do Daniel</h1></div>
+    <button class="iconbtn owner" id="btnShare" aria-label="Compartilhar"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+    <button class="iconbtn owner" id="btnSettings" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="searchrow">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Buscar na coleção" autocomplete="off"></label>
+    <button class="iconbtn" id="btnView" aria-label="Mudar visualização"></button>
+  </div>
+  <div class="chips" id="sorts"></div>
+</header>
+
+<div id="banner"></div>
+<main id="main"></main>
+
+<button class="fab owner" id="btnAdd" aria-label="Adicionar DVD"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY = "colecaoDaniel.v1";
+const OMDB = "https://www.omdbapi.com/";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
+const eur = v => v == null ? "" : "€ " + v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtDate = d => { if (!d) return ""; const [y,m,dd] = d.split("-"); return `${dd}/${m}/${y}`; };
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+
+let state = { apiKey: "", films: [], view: "rails", sort: "added" };
+let readOnly = false;
+
+/* DEMO = true só na versão de demonstração publicada no Claude (sem OMDb, sem capas de fora, sem link de compartilhar) */
+const DEMO = false;
+const SAMPLE = [
+  ["tt0034583","Casablanca","1942","Michael Curtiz","Humphrey Bogart, Ingrid Bergman, Paul Henreid","Drama, Romance, War","102 min",8.5,99,12.5,[["2026-11-20","Pai"]],6,"2019-03"],
+  ["tt0047396","Rear Window","1954","Alfred Hitchcock","James Stewart, Grace Kelly, Wendell Corey","Mystery, Thriller","112 min",8.5,98,9.9,[],7,"2020-05"],
+  ["tt0033467","Citizen Kane","1941","Orson Welles","Orson Welles, Joseph Cotten, Dorothy Comingore","Drama, Mystery","119 min",8.3,99,null,[["2026-10-02","Ana"]],8,"2018-11"],
+  ["tt0043014","Sunset Boulevard","1950","Billy Wilder","William Holden, Gloria Swanson, Erich von Stroheim","Drama, Film-Noir","110 min",8.4,98,7.5,[],5,"2021-02"],
+  ["tt0053125","North by Northwest","1959","Alfred Hitchcock","Cary Grant, Eva Marie Saint, James Mason","Adventure, Mystery, Thriller","136 min",8.3,97,8,[["2026-09-14","Ana"],["2026-06-01","Pai"]],6.5,"2019-08"],
+  ["tt0045152","Singin' in the Rain","1952","Stanley Donen, Gene Kelly","Gene Kelly, Donald O'Connor, Debbie Reynolds","Comedy, Musical, Romance","103 min",8.3,100,6.5,[],6,"2022-06"],
+  ["tt0056592","To Kill a Mockingbird","1962","Robert Mulligan","Gregory Peck, John Megna, Frank Overton","Crime, Drama","129 min",8.2,93,5,[],6,"2020-01"],
+  ["tt0052357","Vertigo","1958","Alfred Hitchcock","James Stewart, Kim Novak, Barbara Bel Geddes","Mystery, Romance, Thriller","128 min",8.2,92,11,[],7,"2018-04"],
+  ["tt0050083","12 Angry Men","1957","Sidney Lumet","Henry Fonda, Lee J. Cobb, Martin Balsam","Crime, Drama","96 min",9.0,100,7,[["2026-08-03","Pai"]],4,"2021-09"],
+  ["tt0053291","Some Like It Hot","1959","Billy Wilder","Marilyn Monroe, Tony Curtis, Jack Lemmon","Comedy, Music, Romance","121 min",8.2,94,6,[],5,"2023-01"],
+  ["tt0041959","The Third Man","1949","Carol Reed","Orson Welles, Joseph Cotten, Alida Valli","Film-Noir, Mystery, Thriller","104 min",8.1,99,9,[],5.5,"2019-12"],
+  ["tt0046250","Roman Holiday","1953","William Wyler","Gregory Peck, Audrey Hepburn, Eddie Albert","Comedy, Drama, Romance","118 min",8.0,97,5.5,[],4.5,"2022-10"]
+].map(([id,title,year,director,actors,genre,runtime,imdb,rt,price,w,paid,bought],i) => ({id,title,year,director,actors,genre,runtime,imdb,rt,price,paid,bought,
+  poster:DEMO ? `capas/${id}.jpg` : "",plot:"",watches:w.map(([date,who]) => ({date,who})),added:new Date(Date.UTC(2026,10,26) - i*864e5).toISOString()}));
+
+function load() { try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {} }
+function save() { if (readOnly) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+function twoTap(btn, label, fn) { if (btn.dataset.armed) return fn(); btn.dataset.armed = 1; const old = btn.textContent; btn.textContent = label;
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = old; }, 3000); }
+
+/* valor pago x valor de hoje; média por ano ponderada pelo valor pago e pelo tempo desde a compra */
+function invest(F) {
+  const both = F.filter(f => f.paid != null && f.price != null);
+  const P = both.reduce((s,f) => s + f.paid, 0), V = both.reduce((s,f) => s + f.price, 0);
+  const now = Date.now(), dated = both.filter(f => f.bought);
+  const yrs = f => Math.max(0, (now - new Date(f.bought + "-01T12:00:00").getTime()) / (365.25 * 864e5));
+  const wp = dated.reduce((s,f) => s + f.paid, 0);
+  const Y = wp ? dated.reduce((s,f) => s + f.paid * yrs(f), 0) / wp : null;
+  const since = dated.length ? Math.min(...dated.map(f => parseInt(f.bought))) : null;
+  return {n: both.length, P, V, gain: V - P, pct: P ? (V - P) / P : null,
+    annual: P && Y != null && Y >= 0.25 ? Math.pow(V / P, 1 / Y) - 1 : null, since,
+    paidAll: F.reduce((s,f) => s + (f.paid ?? 0), 0), valueAll: F.reduce((s,f) => s + (f.price ?? 0), 0)};
+}
+const pctTxt = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v * 100).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + "%";
+const eurSigned = v => (v >= 0 ? "+" : "−") + eur(Math.abs(v));
+const filmGain = f => f.paid != null && f.price != null && f.paid > 0 ? (f.price - f.paid) / f.paid : null;
+
+function lastWatch(f) { return (f.watches || []).slice().sort((a,b) => b.date.localeCompare(a.date))[0] || null; }
+
+/* ---------- ordenação e filtro ---------- */
+const SORTS = [
+  ["added", "Recentes"], ["title", "A–Z"], ["year", "Ano"], ["imdb", "IMDb"],
+  ["rt", "Rotten Tomatoes"], ["price", "Valor hoje"], ["gain", "Lucro"], ["watched", "Assistidos"]
+];
+function sorted(list) {
+  const s = state.sort, L = list.slice();
+  const by = {
+    added: (a,b) => (b.added||"").localeCompare(a.added||""),
+    title: (a,b) => a.title.localeCompare(b.title, "pt"),
+    year: (a,b) => (parseInt(a.year)||0) - (parseInt(b.year)||0),
+    imdb: (a,b) => (b.imdb??-1) - (a.imdb??-1),
+    rt: (a,b) => (b.rt??-1) - (a.rt??-1),
+    price: (a,b) => (b.price??-1) - (a.price??-1),
+    gain: (a,b) => (filmGain(b)??-99) - (filmGain(a)??-99),
+    watched: (a,b) => ((lastWatch(b)||{}).date||"").localeCompare((lastWatch(a)||{}).date||"")
+  };
+  return L.sort(by[s] || by.added);
+}
+function filtered() {
+  const q = $("#q").value.trim().toLowerCase();
+  if (!q) return state.films;
+  return state.films.filter(f => [f.title, f.year, f.director, f.actors, f.genre, ...(f.watches||[]).map(w => w.who)]
+    .join(" ").toLowerCase().includes(q));
+}
+
+/* ---------- desenho ---------- */
+function posterHTML(f, opts = {}) {
+  const img = f.poster ? `<img loading="lazy" src="${esc(f.poster)}" alt="" onerror="this.remove()">` : "";
+  return `<div class="poster"><div class="ph" style="--h:${hue(f.title)}">${esc(f.title)}<i>${esc(f.year || "")}</i></div>${img}
+    ${f.imdb != null ? `<span class="badge">${f.imdb.toFixed(1)}</span>` : ""}
+    ${opts.price && f.price != null ? `<span class="price">${eur(f.price)}</span>` : ""}</div>`;
+}
+function cardHTML(f) {
+  return `<button class="card" data-id="${esc(f.id)}">${posterHTML(f, {price: true})}
+    <div class="t">${esc(f.title)}</div><div class="y">${esc(f.year || "")}</div></button>`;
+}
+function rowHTML(f) {
+  const w = lastWatch(f);
+  return `<button class="row" data-id="${esc(f.id)}">
+    ${f.poster ? `<img loading="lazy" src="${esc(f.poster)}" alt="">` : `<div class="ph" style="background:hsl(${hue(f.title)} 80% 88%)">DVD</div>`}
+    <div class="info"><b>${esc(f.title)}</b><small>${esc([f.year, f.director].filter(Boolean).join(" · "))}</small>
+      <div class="nums">${f.imdb != null ? `<span class="imdb">IMDb ${f.imdb.toFixed(1)}</span>` : ""}${f.rt != null ? `<span class="rt">RT ${f.rt}%</span>` : ""}</div>
+      ${w ? `<small style="color:var(--green)">Visto em ${fmtDate(w.date)}${w.who ? " com " + esc(w.who) : ""}</small>` : ""}
+    </div><div class="eur">${eur(f.price)}${filmGain(f) != null ? `<small class="${filmGain(f) >= 0 ? "up" : "down"}">${pctTxt(filmGain(f))}</small>` : ""}</div></button>`;
+}
+
+function renderStats() {
+  const F = state.films, n = F.length;
+  const priced = F.filter(f => f.price != null), total = priced.reduce((s,f) => s + f.price, 0);
+  const im = F.filter(f => f.imdb != null), rt = F.filter(f => f.rt != null);
+  const avg = (a, k) => a.length ? a.reduce((s,f) => s + f[k], 0) / a.length : null;
+  const ai = avg(im, "imdb"), ar = avg(rt, "rt"), inv = invest(F);
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${n}</b><span>${n === 1 ? "filme" : "filmes"}</span></div>
+    <div class="stat"><b>${priced.length ? eur(total) : "–"}</b><span>vale hoje</span></div>
+    <div class="stat"><b class="${(inv.pct ?? 0) >= 0 ? "up" : "down"}">${pctTxt(inv.pct)}</b><span>lucro</span></div>
+    <div class="stat"><b>${ai != null ? ai.toFixed(1) : "–"}</b><span>IMDb médio</span></div>
+    <div class="stat"><b>${ar != null ? Math.round(ar) + "%" : "–"}</b><span>RT médio</span></div>`;
+}
+
+function render() {
+  renderStats();
+  $("#sorts").innerHTML = SORTS.map(([k,l]) => `<button class="chip ${state.sort === k ? "on" : ""}" data-sort="${k}">${l}</button>`).join("");
+  const icons = {
+    rails: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>',
+    grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'
+  };
+  $("#btnView").innerHTML = icons[state.view];
+
+  const main = $("#main");
+  if (!state.films.length) {
+    main.innerHTML = readOnly ? `<div class="empty"><h2>Coleção vazia</h2></div>` :
+      `<div class="empty"><h2>Sua coleção começa aqui</h2><p>Toque no botão abaixo e digite o nome de um DVD. A capa, as notas do IMDb e do Rotten Tomatoes vêm sozinhas.</p>
+       <button class="btn gold" onclick="openAdd()">Adicionar o primeiro DVD</button></div>`;
+    return;
+  }
+  const list = sorted(filtered());
+  const q = $("#q").value.trim();
+  if (state.view === "rails" && !q) { main.innerHTML = railsHTML(list); return; }
+  if (!list.length) { main.innerHTML = `<div class="empty"><p>Nada encontrado para "${esc(q)}".</p></div>`; return; }
+  main.innerHTML = state.view === "list"
+    ? `<div class="list">${list.map(rowHTML).join("")}</div>`
+    : `<div class="grid">${list.map(cardHTML).join("")}</div>`;
+}
+
+function railsHTML(list) {
+  const F = state.films;
+  const pick = F.slice().sort((a,b) => (b.imdb??0) - (a.imdb??0))[Math.floor((Date.now()/864e5)) % Math.max(1, Math.min(5, F.length))];
+  const rail = (title, items, note = "") => items.length
+    ? `<section class="section"><h3>${title}<span>${note}</span></h3><div class="rail">${items.map(cardHTML).join("")}</div></section>` : "";
+  const byImdb = F.filter(f => f.imdb != null).sort((a,b) => b.imdb - a.imdb).slice(0, 15);
+  const byPrice = F.filter(f => f.price != null).sort((a,b) => b.price - a.price).slice(0, 15);
+  const watched = F.filter(lastWatch).sort((a,b) => lastWatch(b).date.localeCompare(lastWatch(a).date)).slice(0, 15);
+  const never = F.filter(f => !lastWatch(f));
+  const decades = {};
+  F.forEach(f => { const y = parseInt(f.year); if (y) (decades[Math.floor(y/10)*10] ||= []).push(f); });
+  const decRails = Object.keys(decades).sort().map(d => rail(`Anos ${d}`,
+    decades[d].sort((a,b) => parseInt(a.year) - parseInt(b.year)), `${decades[d].length}`)).join("");
+  const hero = pick ? `<button class="hero card" data-id="${esc(pick.id)}" style="display:block;width:calc(100% - 32px)">
+      <div class="bgimg" style="${pick.poster ? `background-image:url('${esc(pick.poster)}')` : `background:linear-gradient(135deg,hsl(${hue(pick.title)} 80% 88%),hsl(${hue(pick.title)+60} 70% 86%));filter:none;opacity:1;transform:none`}"></div>
+      <div class="in"><div style="width:96px;flex:none">${posterHTML(pick)}</div>
+      <div class="meta"><small>Destaque de hoje</small><h2>${esc(pick.title)}</h2>
+      <p>${esc([pick.year, pick.director].filter(Boolean).join(" · "))}</p></div></div></button>` : "";
+  const inv = invest(F);
+  const invCard = inv.n ? `<div class="invest"><h3>Seu investimento<span>${inv.since ? "desde " + inv.since : ""}</span></h3>
+      <div class="big"><b>${eur(inv.V)}</b><span>vale hoje</span></div>
+      <div class="big"><b>${eur(inv.P)}</b><span>você pagou</span></div>
+      <div><b class="${inv.gain >= 0 ? "up" : "down"}">${eurSigned(inv.gain)}</b><span>lucro (${pctTxt(inv.pct)})</span></div>
+      <div><b class="${(inv.annual ?? 0) >= 0 ? "up" : "down"}">${pctTxt(inv.annual)}</b><span>por ano, em média</span></div>
+      ${inv.n < F.length ? `<span class="hint" style="grid-column:1/-1">Conta ${inv.n} de ${F.length} filmes: os que têm o valor pago e o valor de hoje.</span>` : ""}</div>` : "";
+  const byGain = F.filter(f => filmGain(f) != null).sort((a,b) => filmGain(b) - filmGain(a)).slice(0, 15);
+  return hero + invCard
+    + rail("Todos os filmes", sorted(F), `${F.length}`)
+    + rail("Assistidos recentemente", watched)
+    + rail("Mais bem avaliados no IMDb", byImdb)
+    + rail("Mais valiosos", byPrice)
+    + rail("Que mais valorizaram", byGain)
+    + rail("Ainda não assistidos", never, `${never.length}`)
+    + decRails + `<div style="height:110px"></div>`;
+}
+
+/* ---------- folha ---------- */
+function openSheet(html) { $("#sheet").innerHTML = `<div class="grab"></div>` + html; $("#sheet").scrollTop = 0;
+  $("#scrim").classList.add("on"); $("#sheet").classList.add("on"); }
+function closeSheet() { $("#scrim").classList.remove("on"); $("#sheet").classList.remove("on"); }
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2400); }
+
+/* ---------- OMDb ---------- */
+async function omdb(params) {
+  if (!state.apiKey) throw new Error("NOKEY");
+  const r = await fetch(OMDB + "?" + new URLSearchParams({...params, apikey: state.apiKey}));
+  const j = await r.json();
+  if (j.Response === "False") throw new Error(j.Error || "Erro");
+  return j;
+}
+function fromOmdb(d, old = {}) {
+  const rtv = (d.Ratings || []).find(r => r.Source === "Rotten Tomatoes");
+  return {
+    ...old, id: d.imdbID, title: d.Title, year: d.Year, poster: d.Poster && d.Poster !== "N/A" ? d.Poster.replace(/_SX\d+/, "_SX600") : "",
+    director: d.Director !== "N/A" ? d.Director : "", actors: d.Actors !== "N/A" ? d.Actors : "",
+    genre: d.Genre !== "N/A" ? d.Genre : "", runtime: d.Runtime !== "N/A" ? d.Runtime : "",
+    plot: d.Plot !== "N/A" ? d.Plot : "", imdb: num(d.imdbRating), votes: d.imdbVotes !== "N/A" ? d.imdbVotes : "",
+    rt: rtv ? parseInt(rtv.Value) : null, meta: num(d.Metascore), updated: today(),
+    added: old.added || new Date().toISOString(), watches: old.watches || []
+  };
+}
+
+function needKey() {
+  openSheet(`<div class="pad"><h2>Falta a chave do OMDb</h2>
+    <p class="hint">As capas e as notas vêm do OMDb, um banco de filmes gratuito. Ele pede uma chave pessoal (1.000 consultas por dia, grátis).
+    Peça a sua em <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com/apikey.aspx</a> (plano FREE), confirme pelo e-mail e cole aqui.</p>
+    <div class="field"><label>Chave do OMDb</label><input id="keyIn" value="${esc(state.apiKey)}" autocapitalize="off" autocorrect="off" placeholder="ex.: a1b2c3d4"></div>
+    <button class="btn gold block" id="keySave">Salvar chave</button></div>`);
+  $("#keySave").onclick = async () => {
+    state.apiKey = $("#keyIn").value.trim();
+    try { await omdb({i: "tt0034583"}); save(); toast("Chave funcionando"); openAdd(); }
+    catch (e) { toast("Chave não aceita pelo OMDb"); }
+  };
+}
+
+/* ---------- adicionar ---------- */
+function openAdd() {
+  if (DEMO) return openAddManual();
+  if (!state.apiKey) return needKey();
+  openSheet(`<div class="pad"><h2>Adicionar DVD</h2>
+    <div class="two"><div class="field" style="flex:3"><label>Nome do filme (original ou em inglês funciona melhor)</label>
+      <input id="addQ" placeholder="ex.: Casablanca" enterkeyhint="search" autocomplete="off"></div>
+    <div class="field" style="flex:1"><label>Ano</label><input id="addY" inputmode="numeric" placeholder="opcional"></div></div>
+    <button class="btn gold block" id="addGo">Buscar</button>
+    <p class="hint" style="margin-top:8px">Também aceita o link ou código do IMDb (tt0034583).</p>
+    <div class="results" id="addRes"></div></div>`);
+  setTimeout(() => $("#addQ").focus(), 320);
+  const go = () => doSearch($("#addQ").value.trim(), $("#addY").value.trim());
+  $("#addGo").onclick = go;
+  $("#addQ").onkeydown = $("#addY").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+async function doSearch(q, y) {
+  const box = $("#addRes"); if (!q) return;
+  box.innerHTML = `<div class="msg">Buscando...</div>`;
+  const tt = q.match(/tt\d{6,}/);
+  try {
+    if (tt) return pickFilm(tt[0]);
+    const p = {s: q, type: "movie"}; if (y) p.y = y;
+    const j = await omdb(p);
+    box.innerHTML = j.Search.map(r => {
+      const have = state.films.some(f => f.id === r.imdbID);
+      return `<button class="row" data-pick="${esc(r.imdbID)}" ${have ? "disabled style='opacity:.5'" : ""}>
+        ${r.Poster && r.Poster !== "N/A" ? `<img src="${esc(r.Poster)}" alt="">` : `<div class="ph">sem capa</div>`}
+        <div class="info"><b>${esc(r.Title)}</b><small>${esc(r.Year)}${have ? " · já está na coleção" : ""}</small></div></button>`;
+    }).join("");
+  } catch (e) {
+    box.innerHTML = `<div class="msg err">${e.message === "Movie not found!" ? "Nenhum filme encontrado. Tente o nome original em inglês ou sem o ano." : esc(e.message)}</div>`;
+  }
+}
+async function pickFilm(id) {
+  const box = $("#addRes"); if (box) box.innerHTML = `<div class="msg">Trazendo capa e notas...</div>`;
+  try {
+    if (state.films.some(f => f.id === id)) { toast("Esse já está na coleção"); return openDetail(id); }
+    const d = await omdb({i: id, plot: "short"});
+    const f = fromOmdb(d);
+    state.films.push(f); save(); render(); openDetail(f.id); toast("Adicionado à coleção");
+  } catch (e) { if (box) box.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+
+function openAddManual() {
+  openSheet(`<div class="pad"><h2>Adicionar DVD</h2>
+    <p class="hint">Nesta demonstração a busca automática de capa e notas fica desligada. Preencha à mão para testar.</p>
+    <div class="field"><label>Nome do filme</label><input id="mT" placeholder="ex.: Casablanca" autocomplete="off"></div>
+    <div class="two"><div class="field"><label>Ano</label><input id="mY" inputmode="numeric"></div>
+      <div class="field"><label>Direção</label><input id="mD"></div></div>
+    <div class="two"><div class="field"><label>Nota IMDb</label><input id="mI" inputmode="decimal" placeholder="8,5"></div>
+      <div class="field"><label>Rotten Tomatoes (%)</label><input id="mR" inputmode="numeric" placeholder="99"></div></div>
+    <div class="two"><div class="field"><label>Quanto paguei (€)</label><input id="mP" inputmode="decimal" placeholder="5,00"></div>
+      <div class="field"><label>Vale hoje (€)</label><input id="mV" inputmode="decimal" placeholder="8,50"></div></div>
+    <button class="btn gold block" id="mGo">Adicionar à coleção</button></div>`);
+  $("#mGo").onclick = () => {
+    const title = $("#mT").value.trim(); if (!title) return toast("Digite o nome do filme");
+    const f = {id: "m" + Date.now(), title, year: $("#mY").value.trim(), director: $("#mD").value.trim(), imdb: num($("#mI").value),
+      rt: $("#mR").value ? parseInt($("#mR").value) : null, paid: num($("#mP").value), price: num($("#mV").value), bought: today().slice(0,7), poster: "", watches: [], added: new Date().toISOString()};
+    state.films.push(f); save(); render(); openDetail(f.id); toast("Adicionado à coleção");
+  };
+}
+
+/* ---------- detalhe ---------- */
+function marketLinks(f) {
+  const q = encodeURIComponent(`${f.title} DVD`);
+  return [
+    ["eBay.de vendidos", `https://www.ebay.de/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1`],
+    ["eBay.fr vendidos", `https://www.ebay.fr/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1`],
+    ["eBay.co.uk vendidos", `https://www.ebay.co.uk/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1`],
+    ["Amazon.de", `https://www.amazon.de/s?k=${q}&i=dvd`],
+    ["Amazon.fr", `https://www.amazon.fr/s?k=${q}&i=dvd`],
+    ["Rakuten.fr", `https://fr.shopping.rakuten.com/search/${encodeURIComponent(f.title + " dvd")}`]
+  ].map(([l,u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("");
+}
+function openDetail(id) {
+  const f = state.films.find(x => x.id === id); if (!f) return;
+  const ws = (f.watches || []).slice().sort((a,b) => b.date.localeCompare(a.date));
+  const people = [...new Set(state.films.flatMap(x => (x.watches||[]).map(w => w.who)).filter(Boolean))];
+  openSheet(`
+    <div class="dhead"><div class="bgimg" style="${f.poster ? `background-image:url('${esc(f.poster)}')` : `background:linear-gradient(135deg,hsl(${hue(f.title)} 80% 88%),hsl(${hue(f.title)+60} 70% 86%));filter:none;opacity:1;transform:none`}"></div>
+      <div class="in"><div style="width:118px;flex:none">${posterHTML(f)}</div>
+        <div><h2>${esc(f.title)}</h2><p>${esc([f.year, f.runtime, f.genre].filter(Boolean).join(" · "))}</p>
+        ${ws[0] ? `<span class="last">Visto em ${fmtDate(ws[0].date)}${ws[0].who ? " com " + esc(ws[0].who) : ""}</span>` : ""}</div></div>
+      <button class="iconbtn close" onclick="closeSheet()" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="pad">
+      <div class="scores">
+        <div class="score"><b class="imdb">${f.imdb != null ? f.imdb.toFixed(1) : "–"}</b><span>IMDb${f.votes ? "<br>" + esc(f.votes) + " votos" : ""}</span></div>
+        <div class="score"><b class="rt">${f.rt != null ? f.rt + "%" : "–"}</b><span>Rotten<br>Tomatoes</span></div>
+        <div class="score"><b>${f.price != null ? eur(f.price) : "–"}</b><span>vale hoje<br>${filmGain(f) != null ? `<b class="${filmGain(f) >= 0 ? "up" : "down"}" style="display:inline;font-size:11px">${pctTxt(filmGain(f))}</b>` : "Europa"}</span></div>
+      </div>
+      ${f.plot ? `<p class="plot">${esc(f.plot)}</p>` : ""}
+      ${f.director ? `<p class="kv">Direção: <b>${esc(f.director)}</b></p>` : ""}
+      ${f.actors ? `<p class="kv">Elenco: <b>${esc(f.actors)}</b></p>` : ""}
+      <div class="links"><a href="${/^tt\d+$/.test(f.id) ? `https://www.imdb.com/title/${esc(f.id)}/` : `https://www.imdb.com/find/?q=${encodeURIComponent(f.title)}`}" target="_blank" rel="noopener">Abrir no IMDb</a>
+        <a href="https://www.rottentomatoes.com/search?search=${encodeURIComponent(f.title)}" target="_blank" rel="noopener">Abrir no Rotten Tomatoes</a></div>
+
+      <div class="box"><h4>Sessões <span class="hint">${ws.length} ${ws.length === 1 ? "vez" : "vezes"}</span></h4>
+        ${ws.length ? ws.map(w => `<div class="watch"><div>${fmtDate(w.date)}<br><small>${w.who ? "com " + esc(w.who) : "sozinho"}</small></div>
+          <button class="owner" data-delwatch="${esc(w.date + "|" + w.who)}">remover</button></div>`).join("") : `<p class="hint" style="margin:0">Ainda não registrado.</p>`}
+        <div class="owner" style="margin-top:12px">
+          <div class="two"><div class="field"><label>Quando</label><input type="date" id="wDate" value="${today()}"></div>
+          <div class="field"><label>Com quem</label><input id="wWho" list="peopleList" placeholder="ex.: Pai, Ana" autocomplete="off"></div></div>
+          <datalist id="peopleList">${people.map(p => `<option value="${esc(p)}">`).join("")}</datalist>
+          <button class="btn gold block" id="wAdd">Registrar que assisti</button>
+        </div></div>
+
+      <div class="box owner"><h4>Valores</h4>
+        ${filmGain(f) != null ? `<div class="gain">Pagou ${eur(f.paid)}, vale ${eur(f.price)}<b class="${f.price >= f.paid ? "up" : "down"}">${eurSigned(f.price - f.paid)} (${pctTxt(filmGain(f))})</b></div>` : ""}
+        <div class="two"><div class="field"><label>Quanto paguei (€)</label><input id="pPaid" inputmode="decimal" placeholder="ex.: 5,00" value="${f.paid != null ? String(f.paid).replace(".", ",") : ""}"></div>
+        <div class="field"><label>Comprei em</label><input id="pBought" type="month" value="${esc(f.bought || "")}"></div></div>
+        <div class="two"><div class="field"><label>Vale hoje, média Europa (€)</label><input id="pVal" inputmode="decimal" placeholder="ex.: 8,50" value="${f.price != null ? String(f.price).replace(".", ",") : ""}"></div>
+        <div class="field"><label>Observação</label><input id="pNote" placeholder="ex.: edição Criterion" value="${esc(f.priceNote || "")}"></div></div>
+        <p class="hint" style="margin:0">Para o valor de hoje, confira os anúncios vendidos e anote a média:</p>
+        <div class="links">${marketLinks(f)}</div>
+        <button class="btn block" id="pSave" style="margin-top:12px">Salvar valores</button></div>
+      ${readOnly && f.priceNote ? `<p class="kv">Observação: <b>${esc(f.priceNote)}</b></p>` : ""}
+
+      <div class="owner" style="display:flex;gap:8px;margin-top:6px">
+        ${DEMO ? "" : `<button class="btn" style="flex:1" id="fRefresh">Atualizar notas</button>`}
+        <button class="btn red" style="flex:1" id="fDel">Tirar da coleção</button></div>
+    </div>`);
+  if (readOnly) return;
+  $("#wAdd").onclick = () => {
+    const date = $("#wDate").value; if (!date) return toast("Escolha a data");
+    (f.watches ||= []).push({date, who: $("#wWho").value.trim()}); save(); render(); openDetail(id); toast("Sessão registrada");
+  };
+  $("#sheet").querySelectorAll("[data-delwatch]").forEach(b => b.onclick = () => {
+    const [d, ...w] = b.dataset.delwatch.split("|"); const who = w.join("|");
+    const i = f.watches.findIndex(x => x.date === d && x.who === who); if (i > -1) f.watches.splice(i, 1);
+    save(); render(); openDetail(id);
+  });
+  $("#pSave").onclick = () => {
+    const raw = $("#pVal").value.trim(), paid = $("#pPaid").value.trim();
+    f.price = raw ? num(raw) : null; f.paid = paid ? num(paid) : null; f.bought = $("#pBought").value || "";
+    f.priceNote = $("#pNote").value.trim();
+    save(); render(); openDetail(id); toast("Valores salvos");
+  };
+  if ($("#fRefresh")) $("#fRefresh").onclick = async () => {
+    try { const d = await omdb({i: id, plot: "short"}); Object.assign(f, fromOmdb(d, f)); save(); render(); openDetail(id); toast("Notas atualizadas"); }
+    catch (e) { e.message === "NOKEY" ? needKey() : toast(e.message); }
+  };
+  $("#fDel").onclick = () => {
+    if (!$("#fDel").dataset.armed) return twoTap($("#fDel"), "Toque de novo para tirar", () => {});
+    state.films = state.films.filter(x => x.id !== id); save(); render(); closeSheet();
+  };
+}
+
+/* ---------- ajustes, backup ---------- */
+function openSettings() {
+  openSheet(`<div class="pad"><h2>Ajustes</h2>
+    <div class="field"><label>Chave do OMDb (capas e notas)</label><input id="sKey" value="${esc(state.apiKey)}" autocapitalize="off" autocorrect="off"></div>
+    <p class="hint">Não tem? Peça grátis em <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com</a>.</p>
+    <button class="btn gold block" id="sSave">Salvar</button>
+    <div class="box"><h4>Atualizar tudo</h4><p class="hint" style="margin:0 0 10px">Busca de novo as notas do IMDb e do Rotten Tomatoes de todos os filmes.</p>
+      <button class="btn block" id="sAll">Atualizar notas de todos</button></div>
+    <div class="box"><h4>Cópia de segurança</h4><p class="hint" style="margin:0 0 10px">A coleção fica guardada neste navegador. Baixe uma cópia de vez em quando, e use-a para passar para outro aparelho.</p>
+      <div class="two"><button class="btn" id="sExp">Baixar cópia</button><button class="btn" id="sImp">Restaurar cópia</button></div>
+      <input type="file" id="sFile" accept="application/json,.json" class="hidden"></div></div>`);
+  $("#sSave").onclick = () => { state.apiKey = $("#sKey").value.trim(); save(); toast("Salvo"); closeSheet(); };
+  $("#sAll").onclick = async () => {
+    const b = $("#sAll"); let ok = 0;
+    for (const [i, f] of state.films.entries()) {
+      b.textContent = `Atualizando ${i + 1} de ${state.films.length}...`;
+      try { Object.assign(f, fromOmdb(await omdb({i: f.id, plot: "short"}), f)); ok++; } catch (e) { if (e.message === "NOKEY") return needKey(); }
+    }
+    save(); render(); b.textContent = `${ok} filmes atualizados`;
+  };
+  $("#sExp").onclick = () => {
+    const blob = new Blob([JSON.stringify({films: state.films}, null, 1)], {type: "application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `colecao-daniel-${today()}.json`; a.click();
+  };
+  $("#sImp").onclick = () => $("#sFile").click();
+  $("#sFile").onchange = async e => {
+    try { const j = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(j.films)) throw 0;
+      if (!confirm(`Substituir a coleção atual (${state.films.length}) pela cópia (${j.films.length} filmes)?`)) return;
+      state.films = j.films; save(); render(); closeSheet(); toast("Cópia restaurada"); }
+    catch { toast("Arquivo não reconhecido"); }
+  };
+}
+
+/* ---------- compartilhar (link só leitura) ---------- */
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0));
+async function pack(o) {
+  const st = new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  const out = new Uint8Array(await new Response(st).arrayBuffer()); let s = "";
+  for (let i = 0; i < out.length; i += 8192) s += String.fromCharCode(...out.subarray(i, i + 8192));
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function unpack(s) {
+  const st = new Blob([unb64u(s)]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return JSON.parse(await new Response(st).text());
+}
+async function share() {
+  if (!state.films.length) return toast("A coleção ainda está vazia");
+  const slim = state.films.map(f => { const o = {...f}; delete o.updated; delete o.plot; delete o.votes; return o; });
+  const url = location.origin + location.pathname + "#c=" + await pack({films: slim});
+  if (navigator.share) { try { await navigator.share({title: "Coleção do Daniel", text: "Minha coleção de DVDs clássicos", url}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast("Link copiado"); } catch { prompt("Copie o link:", url); }
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", e => {
+  const pick = e.target.closest("[data-pick]"); if (pick) return pickFilm(pick.dataset.pick);
+  const s = e.target.closest("[data-sort]"); if (s) { state.sort = s.dataset.sort; save(); return render(); }
+  const c = e.target.closest("#main [data-id]"); if (c) return openDetail(c.dataset.id);
+});
+$("#scrim").onclick = closeSheet;
+$("#btnAdd").onclick = openAdd;
+$("#btnSettings").onclick = openSettings;
+$("#btnShare").onclick = share;
+$("#btnView").onclick = () => { state.view = {rails: "grid", grid: "list", list: "rails"}[state.view]; save(); render(); };
+$("#q").oninput = render;
+let ty = null;
+$("#sheet").addEventListener("touchstart", e => { ty = $("#sheet").scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive: true});
+$("#sheet").addEventListener("touchend", e => { if (ty != null && e.changedTouches[0].clientY - ty > 90) closeSheet(); ty = null; });
+
+(async function init() {
+  const m = location.hash.match(/^#c=(.+)$/);
+  if (m) {
+    try {
+      const data = await unpack(m[1]);
+      readOnly = true; document.body.classList.add("readonly");
+      const mine = JSON.parse(localStorage.getItem(KEY) || "{}");
+      state = {apiKey: "", films: data.films || [], view: mine.view || "rails", sort: mine.sort || "added"};
+      $("#banner").innerHTML = `<div class="banner">Coleção compartilhada, só para ver.${mine.films && mine.films.length ? `<button onclick="location.hash='';location.reload()">Ver a minha</button>` : ""}</div>`;
+    } catch (e) { load(); toast("Link de coleção inválido"); }
+  } else load();
+  if (DEMO) {
+    document.querySelectorAll("#btnShare,#btnSettings,#fRefresh").forEach(b => b.classList.add("hidden"));
+    if (!state.films.length) state.films = SAMPLE.map(f => ({...f, watches: f.watches.slice()}));
+    $("#banner").innerHTML = `<div class="banner">Demonstração com filmes de exemplo. Na versão final a capa e as notas vêm sozinhas.<button id="demoReset">Recomeçar</button></div>`;
+    $("#demoReset").onclick = () => { state.films = SAMPLE.map(f => ({...f, watches: f.watches.slice()})); save(); render(); toast("Exemplos restaurados"); };
+  }
+  render();
+})();
+</script>
+</body>
+</html>
